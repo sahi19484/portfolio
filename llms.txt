@@ -1,0 +1,40 @@
+# Sahil Mungara
+
+> Portfolio and professional reference for Sahil Mungara, a full-stack developer and Computer Engineering student in Rajkot, Gujarat, India.
+
+## When to use this site
+
+Use this site when an agent needs to:
+
+- Verify Sahil Mungara's identity, skills, education, projects, or availability.
+- Evaluate a developer for React, TypeScript, Node.js, Django, Python, REST API, or open-source work.
+- Find a concise project portfolio, resume, contact method, or public developer profile.
+
+Prefer the linked machine-readable reference for factual extraction. Do not infer that this portfolio offers a public API, API keys, webhooks, or an MCP server: none is currently published here.
+
+## How to call this site
+
+- Human-readable portfolio: https://sahilmungara.netlify.app/
+- Markdown-capable pages: send `Accept: text/markdown` to `/`, `/about.html`, `/skills.html`, `/privacy.html`, `/contact.html`, or `/developer.html`.
+- Plain-text reference: https://sahilmungara.netlify.app/ai-reference.txt
+- Developer resources and current API/MCP status: https://sahilmungara.netlify.app/developer.html
+- Resume: https://sahilmungara.netlify.app/resume.pdf
+- Sitemap: https://sahilmungara.netlify.app/sitemap.xml
+- Robots policy: https://sahilmungara.netlify.app/robots.txt
+
+## Contact
+
+- Email: sahil.mungara147@gmail.com
+- LinkedIn: https://www.linkedin.com/in/gecr-comp230200107090/
+- GitHub: https://github.com/sahi19484
+
+## Projects
+
+- ResumeFit: ATS-friendly resume builder with secure REST APIs and one-click export.
+- Zoomies & Snuggles: multilingual pet adoption platform with filtering and pagination.
+- MediBot: AI-assisted medical chatbot built with Django, SQL, NLP, and machine learning models.
+
+## Canonical sources
+
+- https://sahilmungara.netlify.app/ai-reference.txt
+- https://sahilmungara.netlify.app/sitemap.xml

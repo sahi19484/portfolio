@@ -1,0 +1,8 @@
+/*
+  Vary: Accept, Accept-Encoding
+
+/llms.txt
+  Content-Type: text/plain; charset=UTF-8
+
+/ai-reference.txt
+  Content-Type: text/plain; charset=UTF-8
