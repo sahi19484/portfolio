@@ -34,7 +34,7 @@
 /* ============ TOKENS ============ */
 :root{
   --bg:#f6f5f1; --surface:#ffffff; --surface-2:#efede7;
-  --ink:#131412; --muted:#6d7068; --faint:#9a9d94;
+  --ink:#131412; --muted:#6d7068; --faint:#73766d;
   --line:rgba(19,20,18,.12); --line-soft:rgba(19,20,18,.07);
   --accent:#0a9e7a; --accent-deep:#087a5f; --accent-soft:rgba(10,158,122,.09);
   --nav-bg:rgba(246,245,241,.78);
@@ -409,10 +409,15 @@ body.loaded .hero-visual{opacity:1;transform:none}
 .mcs-progress i{display:block;height:100%;width:0%;border-radius:99px;background:rgb(var(--spot-rgb));transition:background .4s}
 .mcs-dots{display:inline-flex;align-items:center;gap:5px}
 .mcs-step{
-  width:7px;height:7px;border-radius:99px;border:0;padding:0;cursor:pointer;
-  background:var(--line);transition:width .35s var(--ease),background .35s;
+  position:relative;width:24px;height:24px;border-radius:99px;border:0;padding:0;cursor:pointer;
+  background:transparent;
 }
-.mcs-step.active{width:18px;background:rgb(var(--spot-rgb))}
+.mcs-step::before{
+  content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:99px;
+  background:var(--line);transform:translate(-50%,-50%);
+  transition:width .35s var(--ease),background .35s;
+}
+.mcs-step.active::before{width:18px;background:rgb(var(--spot-rgb))}
 
 /* card footer meta — handwritten */
 .hand-meta{
@@ -478,8 +483,7 @@ html[data-theme="dark"] .about-note b{color:var(--accent)}
 .bar-top{display:flex;justify-content:space-between;font-family:var(--label);font-size:1.18rem;font-weight:600;letter-spacing:.02em;line-height:1.25;margin-bottom:6px}
 .bar-top em{font-style:normal;color:var(--muted)}
 .bar{height:4px;background:var(--line-soft);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--ease) var(--d,0s)}
-.skill-card.in .bar i{transform:scaleX(var(--w))}
+.bar i{display:block;height:100%;width:100%;background:var(--accent);border-radius:99px;transform:scaleX(var(--w));transform-origin:left;transition:transform 1.3s var(--ease) var(--d,0s)}
 
 /* ============ EXPERIENCE ============ */
 .timeline{margin-top:56px;position:relative;padding-left:clamp(26px,4vw,44px)}
@@ -530,7 +534,7 @@ html[data-theme="dark"] .metric{color:var(--accent)}
 .p-link svg{width:20px;height:20px;transition:transform .4s var(--ease)}
 .project:hover .p-link{background:var(--accent);border-color:var(--accent);color:#fff}
 .project:hover .p-link svg{transform:rotate(45deg)}
-.p-foot{margin-top:34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.92rem}
+.p-foot{margin-top:34px;display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:.92rem}
 .p-foot a{font-family:var(--label);font-size:1.22rem;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
 .p-foot a:hover{border-bottom-color:var(--accent)}
 
@@ -571,6 +575,32 @@ html[data-theme="dark"] .metric{color:var(--accent)}
 .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;align-items:center}
 .copy-btn{cursor:pointer;font:inherit}
 .copy-btn.copied{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.say-hello{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:auto;
+  padding:6px 0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  color:var(--muted);
+  box-shadow:none;
+  font-family:var(--label);
+  font-size:1.18rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  text-transform:none;
+  transition:color .3s,border-color .3s;
+}
+.say-hello:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:none;
+  box-shadow:none;
+}
+.say-hello svg{width:13px;height:13px}
 .socials{display:flex;gap:12px}
 .soc{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;text-decoration:none;transition:background .3s,border-color .3s,transform .35s var(--ease),color .3s}
 .soc svg{width:18px;height:18px}
@@ -629,11 +659,9 @@ footer .dot{color:var(--accent)}
    Asymmetric spans + oversized handwritten index numerals; type does the work. */
 
 /* --- skills: 3+3 / 2+2+2 / full-width strip --- */
-.skill-grid{counter-reset:tile;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.skill-grid{counter-reset:tile;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .skill-card{position:relative;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:30px 28px 34px;min-height:238px;transition:background .35s ease}
-.skill-card:nth-child(1),.skill-card:nth-child(2){grid-column:span 3}
-.skill-card:nth-child(3),.skill-card:nth-child(4),.skill-card:nth-child(5){grid-column:span 2}
-.skill-card:nth-child(6){grid-column:1/-1;min-height:0}
+.skill-card:nth-child(n){grid-column:span 1;min-height:238px}
 .skill-card::before{counter-increment:tile;content:"0"counter(tile);position:absolute;top:16px;right:20px;font-family:var(--hand);font-size:2.3rem;font-weight:700;line-height:1;color:var(--accent);opacity:.5}
 .skill-card:hover{transform:none;background:var(--surface);border-color:var(--line);box-shadow:none}
 .skill-card h3{font-size:1.22rem}
@@ -655,7 +683,7 @@ footer .dot{color:var(--accent)}
 .edu-grid{grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--line)}
 .edu-main{border-radius:0;box-shadow:none}
 .edu-main:hover{transform:none}
-.edu-main::after{content:"2027";top:auto;right:18px;bottom:4px;width:auto;height:auto;border-radius:0;background:none;font-family:var(--hand);font-size:clamp(4.5rem,7vw,6.5rem);font-weight:700;line-height:1;color:color-mix(in srgb,var(--bg) 17%,transparent)}
+.edu-main::after{content:none}
 .cert-card{border-radius:0;border:0;border-left:1px solid var(--line);background:var(--surface);box-shadow:none}
 
 /* --- community: 3+3 / 2+4 --- */
@@ -669,11 +697,16 @@ footer .dot{color:var(--accent)}
 .glyph{display:block;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--accent)}
 .glyph svg{width:32px;height:32px}
 .comm-card:hover .glyph{transform:none;color:var(--accent-deep)}
+.comm-arrow{
+  position:absolute;z-index:3;top:58px;right:20px;width:20px;height:20px;
+  color:var(--muted);opacity:.72;transition:opacity .3s,color .3s,transform .35s var(--ease);
+}
+.comm-card:hover .comm-arrow{opacity:1;color:var(--accent);transform:translate(2px,-2px)}
 
 @media(max-width:960px){
   .skill-grid,.community-grid{grid-template-columns:repeat(2,1fr)}
   .skill-grid>.skill-card,.community-grid>.comm-card{grid-column:span 1}
-  .skill-card:last-child{grid-column:1/-1}
+  .skill-card:last-child{grid-column:span 1}
   .skill-card,.comm-card{min-height:0}
   .project-list{grid-template-columns:1fr}
   .project:first-child{grid-column:auto}
@@ -833,7 +866,7 @@ footer .dot{color:var(--accent)}
         <span class="line"><span>Sahil</span></span>
         <span class="line"><span><em>Mungara</em></span></span>
       </h1>
-      <p class="hero-role"><span class="prefix">I build as a</span><span id="rotator">Full-Stack Developer</span></p>
+      <p class="hero-role"><span id="rotator">React &amp; Full-Stack Developer</span></p>
       <p class="hero-desc">Computer Engineering student at <strong>GEC Rajkot</strong> building fast, production-ready apps with <strong>React, Node.js, Django &amp; Python</strong> — clean code that scales, and performance I can measure.</p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary magnetic">View My Work
@@ -937,10 +970,10 @@ footer .dot{color:var(--accent)}
           <div class="mcs-foot">
             <div class="mcs-progress" aria-hidden="true"><i id="mcsBar"></i></div>
             <div class="mcs-dots" role="tablist" aria-label="Tech stack spotlight">
-              <button type="button" class="mcs-step active" data-stack="0" aria-label="Inspect React 18"></button>
-              <button type="button" class="mcs-step" data-stack="1" aria-label="Inspect Node.js"></button>
-              <button type="button" class="mcs-step" data-stack="2" aria-label="Inspect Django"></button>
-              <button type="button" class="mcs-step" data-stack="3" aria-label="Inspect TypeScript"></button>
+              <button type="button" role="tab" aria-selected="true" class="mcs-step active" data-stack="0" aria-label="Inspect React 18"></button>
+              <button type="button" role="tab" aria-selected="false" class="mcs-step" data-stack="1" aria-label="Inspect Node.js"></button>
+              <button type="button" role="tab" aria-selected="false" class="mcs-step" data-stack="2" aria-label="Inspect Django"></button>
+              <button type="button" role="tab" aria-selected="false" class="mcs-step" data-stack="3" aria-label="Inspect TypeScript"></button>
             </div>
           </div>
         </div>
@@ -952,7 +985,7 @@ footer .dot{color:var(--accent)}
           </span>
           <span class="meta-item meta-status">
             <i class="status-ping" aria-hidden="true"></i>
-            <span>Status <b>Open to Work</b></span>
+            <span><b>Open to Opportunities</b></span>
           </span>
         </div>
       </div>
@@ -975,12 +1008,9 @@ footer .dot{color:var(--accent)}
     <h2 class="reveal" style="--d:.08s">Who I <em>am</em></h2>
     <div class="about-grid">
       <p class="about-text reveal" style="--d:.15s">
-        I'm a Computer Engineering student at <strong>GEC Rajkot</strong> (Gujarat Technological University), graduating in 2027.
-        I build <em>fast, accessible and maintainable</em> full-stack applications that solve real problems — my stack revolves around
-        <strong>React, Node.js, Django and Python</strong>.
-        I care deeply about performance: a <strong>40% API response-time cut</strong>, a Lighthouse score pushing <strong>91</strong>.
-        Beyond code, I contribute to open source and developer communities like <strong>GDG Rajkot</strong> and the
-        <strong>Google Cloud Developer Community</strong>.
+        I build <em>fast, accessible, and maintainable</em> full-stack applications that solve real-world problems.
+        I care deeply about performance: achieving a <strong>40% API response-time cut</strong> and Lighthouse scores over <strong>90</strong>.
+        Beyond code, I contribute to open source and developer communities like <strong>GDG Rajkot</strong>.
       </p>
       <div class="reveal" style="--d:.25s">
         <div class="info-list">
@@ -1000,19 +1030,19 @@ footer .dot{color:var(--accent)}
   <div class="wrap">
     <p class="kicker reveal">02 — Skills</p>
     <h2 class="reveal" style="--d:.08s">Tech <em>stack</em></h2>
-    <p class="lead reveal" style="--d:.16s">Everything I reach for daily — hover a card, watch the bars. Depth where it matters, breadth where it helps.</p>
+    <p class="lead reveal" style="--d:.16s">Everything I reach for daily. Depth where it matters, breadth where it helps.</p>
     <div class="skill-grid">
       <article class="skill-card reveal" style="--d:0s">
         <h3><i></i>Languages</h3>
         <div class="skill-tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">C</span></div>
-        <div class="bar-row"><div class="bar-top"><em>Python</em><em>85%</em></div><div class="bar"><i style="--w:.85;--d:.1s"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><em>Python</em><em>Proficient</em></div><div class="bar"><i style="--w:.85;--d:.1s"></i></div></div>
         <div class="bar-row"><div class="bar-top"><em>JavaScript / TypeScript</em><em>82%</em></div><div class="bar"><i style="--w:.82;--d:.2s"></i></div></div>
         <div class="bar-row"><div class="bar-top"><em>Java</em><em>75%</em></div><div class="bar"><i style="--w:.75;--d:.3s"></i></div></div>
       </article>
       <article class="skill-card reveal" style="--d:.08s">
         <h3><i></i>Frontend</h3>
         <div class="skill-tags"><span class="tag">React.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Tailwind CSS</span></div>
-        <div class="bar-row"><div class="bar-top"><em>React.js</em><em>85%</em></div><div class="bar"><i style="--w:.85;--d:.1s"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><em>React.js</em><em>Proficient</em></div><div class="bar"><i style="--w:.85;--d:.1s"></i></div></div>
         <div class="bar-row"><div class="bar-top"><em>Tailwind CSS</em><em>88%</em></div><div class="bar"><i style="--w:.88;--d:.2s"></i></div></div>
       </article>
       <article class="skill-card reveal" style="--d:.16s">
@@ -1030,12 +1060,14 @@ footer .dot{color:var(--accent)}
       <article class="skill-card reveal" style="--d:.08s">
         <h3><i></i>CS Fundamentals</h3>
         <div class="skill-tags"><span class="tag">DSA</span><span class="tag">OOP</span><span class="tag">Algorithms</span><span class="tag">Arrays</span><span class="tag">Linked Lists</span></div>
-        <p style="color:var(--muted);font-size:.92rem">Problem-solving first — data structures and clean algorithmic thinking behind every feature I ship.</p>
+        <div class="bar-row"><div class="bar-top"><em>Data Structures &amp; Algorithms</em><em>82%</em></div><div class="bar"><i style="--w:.82;--d:.1s"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><em>Object-Oriented Programming</em><em>80%</em></div><div class="bar"><i style="--w:.80;--d:.2s"></i></div></div>
       </article>
       <article class="skill-card reveal" style="--d:.16s">
         <h3><i></i>DevOps &amp; Tools</h3>
         <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Postman</span><span class="tag">VS Code</span></div>
-        <p style="color:var(--muted);font-size:.92rem">Git workflows, PR reviews and API testing — the habits learned from real open-source collaboration.</p>
+        <div class="bar-row"><div class="bar-top"><em>Git &amp; GitHub</em><em>88%</em></div><div class="bar"><i style="--w:.88;--d:.1s"></i></div></div>
+        <div class="bar-row"><div class="bar-top"><em>Docker &amp; API Testing</em><em>72%</em></div><div class="bar"><i style="--w:.72;--d:.2s"></i></div></div>
       </article>
     </div>
   </div>
@@ -1063,7 +1095,7 @@ footer .dot{color:var(--accent)}
         <p class="job-org" style="margin-top:4px">DevFest 2025 — GDG Rajkot</p>
         <ul>
           <li>Provided technical support and coordination for <b>200+ attendees</b> at Google Developer Group's annual community event.</li>
-          <li>Active member of <b>GDG Rajkot</b>, the <b>Google Cloud Developer Community</b> and <b>FFGD Rajkot</b>.</li>
+          <li>Active member of <b>GDG Rajkot</b>, the <b>Google Cloud Developer Community</b>, and local developer meetups.</li>
         </ul>
       </article>
     </div>
@@ -1075,7 +1107,7 @@ footer .dot{color:var(--accent)}
   <div class="wrap">
     <p class="kicker reveal">04 — Projects</p>
     <h2 class="reveal" style="--d:.08s">What I've <em>built</em></h2>
-    <p class="lead reveal" style="--d:.16s">Three projects, each with a measurable outcome. Move your cursor over a card — the spotlight follows.</p>
+    <p class="lead reveal" style="--d:.16s">Three featured projects, each built to solve a specific problem with measurable results.</p>
     <div class="project-list">
 
       <article class="project reveal" data-cursor="view" style="--d:0s">
@@ -1095,7 +1127,7 @@ footer .dot{color:var(--accent)}
         <div class="p-body">
           <h3>Zoomies &amp; Snuggles</h3>
           <p>Full-stack pet adoption platform with a multilingual UI (3 languages), serving 100+ users.</p>
-          <div class="p-metrics"><span class="metric">40% faster API responses</span><span class="metric">Lighthouse 91</span><span class="metric">100+ users</span></div>
+          <div class="p-metrics"><span class="metric">40% faster API responses</span><span class="metric">Lighthouse 91</span><span class="metric">Active community</span></div>
           <div class="p-tags"><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">MongoDB</span></div>
         </div>
         <a class="p-link" href="https://github.com/sahi19484/Zoomies-Snuggles" target="_blank" rel="noopener" aria-label="Zoomies and Snuggles on GitHub">
@@ -1108,7 +1140,7 @@ footer .dot{color:var(--accent)}
           <h3>MediBot</h3>
           <p>NLP-powered AI medical chatbot built with Django and SQL, with 3 integrated ML models for intent classification.</p>
           <div class="p-metrics"><span class="metric">35% better symptom matching</span><span class="metric">99.5% uptime in testing</span></div>
-          <div class="p-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">ML Libraries</span></div>
+          <div class="p-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">SQL</span><span class="tag">Scikit-Learn</span></div>
         </div>
         <a class="p-link" href="https://github.com/sahi19484/medibot" target="_blank" rel="noopener" aria-label="MediBot on GitHub">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -1116,8 +1148,7 @@ footer .dot{color:var(--accent)}
 
     </div>
     <div class="p-foot reveal">
-      <span>More experiments live on my GitHub.</span>
-      <a href="https://github.com/sahi19484" target="_blank" rel="noopener">github.com/sahi19484 <svg class="inline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a href="https://github.com/sahi19484" target="_blank" rel="noopener">More experiments live on my GitHub. <svg class="inline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
 </section>
@@ -1149,10 +1180,10 @@ footer .dot{color:var(--accent)}
     <p class="kicker reveal">06 — Community</p>
     <h2 class="reveal" style="--d:.08s">Beyond <em>code</em></h2>
     <div class="community-grid">
-      <article class="comm-card reveal" style="--d:0s"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><h3>GDG Rajkot</h3><p>Active member of Google Developer Groups Rajkot — attending and volunteering at tech events.</p></article>
-      <article class="comm-card reveal" style="--d:.08s"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Google Cloud Developer Community</h3><p>Engaging with the cloud-focused developer community, learning and sharing GCP knowledge.</p></article>
-      <article class="comm-card reveal" style="--d:.16s"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>GSSoC Contributor</h3><p>GirlScript Summer of Code — contributing across 5+ repos with 12 merged PRs.</p></article>
-      <article class="comm-card reveal" style="--d:.24s"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>FFGD Rajkot</h3><p>Member of a local forward-focused developer group built on growth and collaboration.</p></article>
+      <article class="comm-card reveal" style="--d:0s"><svg class="comm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="External link"><path d="M7 17L17 7M8 7h9v9"/></svg><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><h3>GDG Rajkot</h3><p>Active member of Google Developer Groups Rajkot — attending and volunteering at tech events.</p></article>
+      <article class="comm-card reveal" style="--d:.08s"><svg class="comm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="External link"><path d="M7 17L17 7M8 7h9v9"/></svg><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div><h3>Google Cloud Developer Community</h3><p>Active member sharing and expanding knowledge around Google Cloud Platform (GCP).</p></article>
+      <article class="comm-card reveal" style="--d:.16s"><svg class="comm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="External link"><path d="M7 17L17 7M8 7h9v9"/></svg><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>GSSoC Contributor</h3><p>GirlScript Summer of Code — contributing across 5+ repos with 12 merged PRs.</p></article>
+      <article class="comm-card reveal" style="--d:.24s"><svg class="comm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="External link"><path d="M7 17L17 7M8 7h9v9"/></svg><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Forward-Focused Developers Rajkot</h3><p>Member of a local forward-focused developer group built on growth and collaboration.</p></article>
     </div>
   </div>
 </section>
@@ -1168,7 +1199,7 @@ footer .dot{color:var(--accent)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span id="copyLabel">Copy my email</span>
       </button>
-      <a class="btn btn-ghost magnetic" href="mailto:sahil.mungara147@gmail.com">Say Hello <svg class="inline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="say-hello magnetic" href="mailto:sahil.mungara147@gmail.com">Send a message <svg class="inline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       <div class="socials">
         <a class="soc" href="https://www.linkedin.com/in/gecr-comp230200107090/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.03-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21H9z"/></svg></a>
@@ -1292,14 +1323,6 @@ footer .dot{color:var(--accent)}
   }), { threshold:.6 });
   document.querySelectorAll(".count").forEach(el => cio.observe(el));
 
-  /* ---------- ROLE ROTATOR ---------- */
-  const roles = ["Full-Stack Developer","React Developer","Open Source Contributor","Problem Solver"];
-  const rot = document.getElementById("rotator"); let ri = 0;
-  if (!reduce) setInterval(() => {
-    rot.classList.add("leaving");
-    setTimeout(() => { ri = (ri+1) % roles.length; rot.textContent = roles[ri]; rot.classList.remove("leaving"); }, 360);
-  }, 3000);
-
   /* ---------- HERO MONOGRAM CARD: 3D TILT + INTERACTIVE STACK ORBIT ---------- */
   const heroVisual = document.getElementById("heroVisual"),
         monoCard = document.getElementById("monogramCard"),
@@ -1327,7 +1350,11 @@ footer .dot{color:var(--accent)}
     const item = stacks[activeStack];
     heroVisual.style.setProperty("--spot-rgb", `var(${item.token})`);
     stackChips.forEach((c, i) => c.classList.toggle("active", i === activeStack));
-    stackSteps.forEach((s, i) => s.classList.toggle("active", i === activeStack));
+    stackSteps.forEach((s, i) => {
+      const isActive = i === activeStack;
+      s.classList.toggle("active", isActive);
+      s.setAttribute("aria-selected", String(isActive));
+    });
     mcsDesc.classList.add("swap");
     setTimeout(() => {
       mcsName.textContent = item.name;
@@ -1428,6 +1455,7 @@ footer .dot{color:var(--accent)}
 
   /* ---------- ACTIVE NAV ---------- */
   const navAs = document.querySelectorAll(".nav-links a");
+  navAs.forEach(a => a.classList.remove("active"));
   const sio = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     navAs.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
