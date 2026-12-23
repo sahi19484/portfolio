@@ -688,6 +688,87 @@ footer .dot{color:var(--accent)}
   .skill-card,.comm-card{padding:26px 22px 30px}
 }
 
+/* ============ PLAYFUL LAYER (on top of editorial bento) ============
+   Pastel-tinted tiles, sticker numerals, doodle dots, tilted tags,
+   sparkle bullets and wiggle-on-hover — same bento grid, more joy. */
+
+/* sparkle at the end of every section kicker */
+.kicker::after{content:"\2726";color:var(--accent);font-size:1em;line-height:1}
+
+/* per-tile playful accent colours */
+.skill-card,.project{--sc:var(--c-node)}
+.skill-card:nth-child(1){--sc:var(--c-ts)}
+.skill-card:nth-child(2){--sc:var(--c-react)}
+.skill-card:nth-child(4){--sc:var(--c-django)}
+.skill-card:nth-child(5){--sc:var(--c-react)}
+.comm-card{--sc:var(--c-node)}
+.comm-card:nth-child(1){--sc:var(--c-react)}
+.comm-card:nth-child(2){--sc:var(--c-ts)}
+.comm-card:nth-child(4){--sc:var(--c-django)}
+.project-list .project:nth-child(1){--sc:var(--c-node)}
+.project-list .project:nth-child(2){--sc:var(--c-react)}
+.project-list .project:nth-child(3){--sc:var(--c-django)}
+
+/* pastel tile washes */
+.skill-card{background:rgba(var(--sc),.08)}
+.comm-card{background:rgba(var(--sc),.08)}
+.project{background:rgba(var(--sc),.07)}
+.skill-card:hover{background:rgba(var(--sc),.14)}
+.comm-card:hover{background:rgba(var(--sc),.14)}
+.project:hover{background:rgba(var(--sc),.13)}
+
+/* sticker index numerals (skills + community) */
+.skill-card::before,.comm-card::before{
+  z-index:2;background:rgb(var(--sc));color:#fff;opacity:1;
+  font-size:1.3rem;padding:3px 13px 6px;border-radius:99px;line-height:1.15;
+  transform:rotate(-6deg);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 72%,transparent);
+  transition:transform .35s var(--ease);
+}
+.skill-card:hover::before,.comm-card:hover::before{transform:rotate(5deg) scale(1.14)}
+
+/* doodle dot corners */
+.skill-card::after,.comm-card::after{
+  content:"";position:absolute;top:52px;right:12px;width:80px;height:54px;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(var(--sc),.65) 2px,transparent 2.7px);background-size:15px 15px;opacity:.6;
+}
+.skill-card>*,.comm-card>*{position:relative;z-index:1}
+
+/* sparkle bullets instead of plain dots */
+.skill-card h3 i{width:22px;height:22px;background:none;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.skill-card h3 i::before{content:"\2726";color:var(--accent);font-size:1.2rem;line-height:1}
+.skill-card:hover h3 i{transform:rotate(120deg) scale(1.25)}
+
+/* tilted tags that straighten on hover */
+.skill-card .tag{background:rgba(var(--sc),.16);border-color:rgba(var(--sc),.4)}
+.skill-card .tag:nth-child(odd){transform:rotate(-2deg)}
+.skill-card .tag:nth-child(even){transform:rotate(1.6deg)}
+.skill-card .tag:hover{transform:rotate(0deg) translateY(-2px) scale(1.05)}
+.p-tags .tag:nth-child(odd){transform:rotate(-1.4deg)}
+.p-tags .tag:nth-child(even){transform:rotate(1.2deg)}
+.p-tags .tag:hover{transform:rotate(0deg) translateY(-2px)}
+
+/* squiggle underlines on tile titles while hovering */
+.skill-card:hover h3,.comm-card:hover h3,.project:hover .p-body h3{text-decoration:underline wavy var(--accent) 2px;text-underline-offset:6px}
+
+/* gentle scrapbook tilt on hover (skills + community tiles) */
+.skill-card:hover{transform:rotate(-.5deg);z-index:2}
+.comm-card:hover{transform:rotate(.5deg);z-index:2}
+@keyframes wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-14deg) scale(1.15)}75%{transform:rotate(11deg) scale(1.15)}}
+.comm-card:hover .glyph svg{animation:wiggle .5s ease}
+
+/* projects: tilted outline numerals, featured tile filled, sticker dates + arrow */
+.p-index{transform:rotate(-3deg)}
+.project:first-child .p-index{color:rgba(var(--sc),.22)}
+.project:hover .p-index{transform:rotate(2deg) scale(1.06)}
+.p-link{box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 72%,transparent)}
+.cert{align-items:flex-start}
+.cert time{display:inline-block;background:rgba(var(--spot-rgb),.15);border:1px solid rgba(var(--spot-rgb),.38);border-radius:99px;padding:2px 13px 5px;transform:rotate(2deg)}
+.cert-card{background:linear-gradient(160deg,var(--surface),rgba(var(--spot-rgb),.11))}
+.cgpa{transform:rotate(-2deg);background:color-mix(in srgb,var(--bg) 12%,transparent)}
+
+/* education ghost year: bolder + tilted */
+.edu-main::after{color:rgba(47,214,164,.32);transform:rotate(-4deg)}
+
 /* ============ REDUCED MOTION ============ */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -1088,7 +1169,7 @@ footer .dot{color:var(--accent)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         <span id="copyLabel">Copy my email</span>
       </button>
-      <a class="btn btn-ghost magnetic" href="/cdn-cgi/l/email-protection#96e5f7fefffab8fbe3f8f1f7e4f7a7a2a1d6f1fbf7fffab8f5f9fb">Say Hello <svg class="inline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="btn btn-ghost magnetic" href="/cdn-cgi/l/email-protection#a5d6c4cdccc98bc8d0cbc2c4d7c4949192e5c2c8c4ccc98bc6cac8">Say Hello <svg class="inline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       <div class="socials">
         <a class="soc" href="https://www.linkedin.com/in/gecr-comp230200107090/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.03-3-1.83-3-1.83 0-2.1 1.43-2.1 2.9V21H9z"/></svg></a>
@@ -1361,6 +1442,6 @@ footer .dot{color:var(--accent)}
   tickTime(); setInterval(tickTime, 1000);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e4a192ec4ac87f',t:'MTc5ODAwMDIyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e4a192ec4ac87f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e4acfda810f7e1',t:'MTc5ODAwMDY5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e4acfda810f7e1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
