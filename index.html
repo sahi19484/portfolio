@@ -3,9 +3,80 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sahil Mungara — Creative Full-Stack Engineer &amp; Freelancer</title>
-<meta name="description" content="Freelance Full-Stack Engineer building high-performance web apps, MVPs, and AI-powered backends with React, TypeScript, Node.js & Django." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2307080a'/%3E%3Ctext x='50' y='57' font-size='40' font-family='sans-serif' font-weight='800' fill='%23d4ff33' text-anchor='middle' dominant-baseline='middle'%3ESM%3C/text%3E%3C/svg%3E" />
+<title>Sahil Mungara | Full-Stack Developer in Rajkot, India</title>
+<meta name="description" content="Sahil Mungara is a full-stack developer in Rajkot, India, building web apps and MVPs with React, TypeScript, Node.js, Django, and Python." />
+<meta name="author" content="Sahil Mungara" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://sahilmungara.netlify.app/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#07080a" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:site_name" content="Sahil Mungara" />
+<meta property="og:title" content="Sahil Mungara | Full-Stack Developer in Rajkot, India" />
+<meta property="og:description" content="Full-stack developer building web apps and MVPs with React, TypeScript, Node.js, Django, and Python." />
+<meta property="og:url" content="https://sahilmungara.netlify.app/" />
+<meta property="og:image" content="https://sahilmungara.netlify.app/og-image.png" />
+<meta property="og:image:alt" content="Sahil Mungara — full-stack developer portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sahil Mungara | Full-Stack Developer in Rajkot, India" />
+<meta name="twitter:description" content="Full-stack developer building web apps and MVPs with React, TypeScript, Node.js, Django, and Python." />
+<meta name="twitter:image" content="https://sahilmungara.netlify.app/og-image.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://sahilmungara.netlify.app/#profile",
+      "url": "https://sahilmungara.netlify.app/",
+      "name": "Sahil Mungara | Full-Stack Developer Portfolio",
+      "inLanguage": "en",
+      "mainEntity": { "@id": "https://sahilmungara.netlify.app/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sahilmungara.netlify.app/#person",
+      "name": "Sahil Mungara",
+      "url": "https://sahilmungara.netlify.app/",
+      "image": "https://sahilmungara.netlify.app/headshot.jpg",
+      "jobTitle": "Full-Stack Developer",
+      "description": "Full-stack developer and Computer Engineering student in Rajkot, Gujarat, India. Builds web applications with React, TypeScript, Node.js, Django, and Python.",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Rajkot, Gujarat, India",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rajkot",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        }
+      },
+      "sameAs": [
+        "https://github.com/sahi19484",
+        "https://www.linkedin.com/in/gecr-comp230200107090/"
+      ],
+      "knowsAbout": [
+        "Full-stack web development",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Django",
+        "Python",
+        "REST APIs"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sahilmungara.netlify.app/#website",
+      "url": "https://sahilmungara.netlify.app/",
+      "name": "Sahil Mungara",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://sahilmungara.netlify.app/#person" }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -501,6 +572,24 @@ section { position: relative; z-index: 2; padding: clamp(84px, 12vh, 132px) 0; }
   letter-spacing: -0.03em;
   line-height: 1.02;
 }
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.faq-item {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.faq-item h3 {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.faq-item p { margin-top: 10px; color: var(--muted); }
 .reveal {
   opacity: 0;
   transform: translateY(34px) scale(0.97);
@@ -1019,6 +1108,7 @@ footer {
   .pipe-grid { grid-template-columns: repeat(2, 1fr); }
   .arch-flow { flex-direction: column; }
   .arch-arrow { transform: rotate(90deg); }
+  .faq-list { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -1065,6 +1155,7 @@ footer {
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="#services">Services</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Scope</a></li>
   </ul>
   <div class="nav-right">
@@ -1321,6 +1412,32 @@ footer {
   </div>
 </section>
 
+<!-- ANSWERS -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <span class="sec-tag">Quick answers</span>
+    <h2 class="sec-title" id="faq-title">About Sahil &amp; his work.</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>Who is Sahil Mungara?</h3>
+        <p>Sahil is a full-stack developer and Computer Engineering student based in Rajkot, Gujarat, India. He builds web applications using React, TypeScript, Node.js, Django, and Python.</p>
+      </article>
+      <article class="faq-item">
+        <h3>What does Sahil build?</h3>
+        <p>His portfolio includes ResumeFit, an ATS-friendly resume builder; Zoomies &amp; Snuggles, a pet adoption platform; and MediBot, a Django-based machine-learning project. Explore the <a href="#work">project details</a>.</p>
+      </article>
+      <article class="faq-item">
+        <h3>What development services are available?</h3>
+        <p>Sahil is open to discussing full-stack MVP development, frontend performance and UI improvements, REST APIs, and Python or machine-learning integrations. Scope and timing depend on the project.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How can I contact Sahil?</h3>
+        <p>For internship, freelance, or open-source opportunities, email <a href="mailto:sahil.mungara147@gmail.com">sahil.mungara147@gmail.com</a> or use the <a href="#contact">project brief form</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- INTERACTIVE SCOPE CONFIGURATOR -->
 <section id="contact">
   <div class="wrap">
@@ -1376,7 +1493,7 @@ footer {
 <footer>
   <div class="wrap foot-flex">
     <span>© 2026 SAHIL MUNGARA — ENGINEERED IN RAJKOT, IN</span>
-    <span>PRESS [K] FOR QUICK COMMANDS</span>
+    <span><a href="/about.html">About</a> · <a href="/skills.html">Skills</a> · <a href="/contact.html">Contact</a></span>
   </div>
 </footer>
 
