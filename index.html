@@ -79,7 +79,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
 /* ============ TOKENS ============ */
 :root {
@@ -99,7 +99,7 @@
 
   --display: "Syne", sans-serif;
   --sans: "Space Grotesk", sans-serif;
-  --mono: "JetBrains Mono", monospace;
+  --mono: "Patrick Hand", cursive;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -356,24 +356,6 @@ html[data-theme="light"] .i-sun { display: none; }
   padding-bottom: 24px;
   border-bottom: 1px solid var(--line);
 }
-.vibe-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
-  border-radius: 99px;
-  border: 1px solid var(--acid);
-  background: var(--acid-soft);
-  color: var(--acid);
-  font-family: var(--mono);
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.3s var(--spring), background 0.2s;
-}
-.vibe-btn:hover { transform: scale(1.05) rotate(-1deg); }
-.vibe-btn:active { transform: scale(0.95); }
-
 .hero-headline {
   margin-top: clamp(28px, 5vh, 48px);
   font-family: var(--display);
@@ -572,24 +554,101 @@ section { position: relative; z-index: 2; padding: clamp(84px, 12vh, 132px) 0; }
   letter-spacing: -0.03em;
   line-height: 1.02;
 }
+#faq { scroll-margin-top: 110px; }
+#faq .faq-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#faq .sec-title { max-width: 100%; }
+.faq-intro {
+  max-width: 300px;
+  align-self: flex-end;
+  margin-top: 16px;
+  padding-left: 16px;
+  border-left: 2px solid var(--acid);
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+.faq-intro span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .faq-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 40px;
+  gap: 14px;
+  margin-top: 34px;
 }
 .faq-item {
-  padding: clamp(20px, 3vw, 30px);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 30px);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--surface), var(--surface-2));
+  transition: transform 0.3s var(--spring), border-color 0.25s, box-shadow 0.3s;
+}
+.faq-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 42px;
+  height: 2px;
+  background: var(--acid);
+  opacity: 0.7;
+  transition: width 0.3s var(--ease), opacity 0.25s;
+}
+.faq-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 40px -28px var(--acid);
+}
+.faq-item:hover::before {
+  width: 76px;
+  opacity: 1;
+}
+.faq-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.faq-meta b {
+  color: var(--acid);
+  font-weight: 500;
 }
 .faq-item h3 {
   font-family: var(--display);
-  font-size: 1.15rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.22rem);
   line-height: 1.3;
 }
-.faq-item p { margin-top: 10px; color: var(--muted); }
+.faq-item p {
+  max-width: 58ch;
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.faq-item a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--acid);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.faq-item a:hover { color: var(--acid); }
 .reveal {
   opacity: 0;
   transform: translateY(34px) scale(0.97);
@@ -1108,7 +1167,10 @@ footer {
   .pipe-grid { grid-template-columns: repeat(2, 1fr); }
   .arch-flow { flex-direction: column; }
   .arch-arrow { transform: rotate(90deg); }
-  .faq-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .faq-intro { align-self: flex-start; max-width: 460px; }
+  .faq-list { grid-template-columns: 1fr; margin-top: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -1174,7 +1236,6 @@ footer {
   <div class="wrap">
     <div class="hero-top-meta">
       <span>RAJKOT, IN · CLICK ANYWHERE FOR SPARKS</span>
-      <button type="button" class="vibe-btn" id="vibeBtn" title="Click to cycle status">● AVAILABLE FOR FREELANCE</button>
       <span id="istClock">IST —</span>
     </div>
 
@@ -1415,22 +1476,31 @@ footer {
 <!-- ANSWERS -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <span class="sec-tag">Quick answers</span>
-    <h2 class="sec-title" id="faq-title">About Sahil &amp; his work.</h2>
+    <div class="faq-heading">
+      <div>
+        <span class="sec-tag">Quick answers</span>
+        <h2 class="sec-title" id="faq-title">About Sahil &amp; his work.</h2>
+      </div>
+      <p class="faq-intro"><span>04 / Field notes</span>A quick read on the work, the builder, and how to get in touch.</p>
+    </div>
     <div class="faq-list">
       <article class="faq-item">
+        <div class="faq-meta"><b>01</b><span>Profile</span></div>
         <h3>Who is Sahil Mungara?</h3>
         <p>Sahil is a full-stack developer and Computer Engineering student based in Rajkot, Gujarat, India. He builds web applications using React, TypeScript, Node.js, Django, and Python.</p>
       </article>
       <article class="faq-item">
+        <div class="faq-meta"><b>02</b><span>Selected work</span></div>
         <h3>What does Sahil build?</h3>
         <p>His portfolio includes ResumeFit, an ATS-friendly resume builder; Zoomies &amp; Snuggles, a pet adoption platform; and MediBot, a Django-based machine-learning project. Explore the <a href="#work">project details</a>.</p>
       </article>
       <article class="faq-item">
+        <div class="faq-meta"><b>03</b><span>Services</span></div>
         <h3>What development services are available?</h3>
         <p>Sahil is open to discussing full-stack MVP development, frontend performance and UI improvements, REST APIs, and Python or machine-learning integrations. Scope and timing depend on the project.</p>
       </article>
       <article class="faq-item">
+        <div class="faq-meta"><b>04</b><span>Say hello</span></div>
         <h3>How can I contact Sahil?</h3>
         <p>For internship, freelance, or open-source opportunities, email <a href="mailto:sahil.mungara147@gmail.com">sahil.mungara147@gmail.com</a> or use the <a href="#contact">project brief form</a>.</p>
       </article>
@@ -1513,21 +1583,6 @@ footer {
   const saved = localStorage.getItem("sm-theme-v4");
   if (saved) root.setAttribute("data-theme", saved);
   document.getElementById("themeBtn").addEventListener("click", toggleTheme);
-
-  /* ---------- VIBE STATUS SWITCHER ---------- */
-  const vibes = [
-    "● AVAILABLE FOR FREELANCE",
-    "⚡ SHIPPING FAST MVPS",
-    "☕ FUELED BY CHAI & CODE",
-    "🚀 90+ LIGHTHOUSE OBSESSED"
-  ];
-  let vi = 0;
-  const vibeBtn = document.getElementById("vibeBtn");
-  vibeBtn.addEventListener("click", e => {
-    vi = (vi + 1) % vibes.length;
-    vibeBtn.textContent = vibes[vi];
-    spawnBurst(e.clientX, e.clientY, 12);
-  });
 
   /* ---------- SCROLL PROGRESS + VELOCITY SKEW + SECTION CHOREOGRAPHY ---------- */
   const scrollBar = document.getElementById("scrollBar"),
